@@ -4,15 +4,24 @@ public class SearchInMountain {
 
     public static void main(String[] args) {
 
+        int [] arr ={1,2,3,4,5,3,1};
+        int target = 3;
+        System.out.println(search(arr, target));
     }
 
-    int search(int[] arr, int target){
+    static int search(int[] arr, int target){
         int peak = peakIndexInMountainArray(arr);
+        int firstTry = orderAgnosticBs(arr, target, 0, peak);
 
-        if(target )
+        if(firstTry != -1){
+            return firstTry;
+        }
+
+        //try to search in second half
+        return orderAgnosticBs(arr, target, peak +1, arr.length -1);
     }
 
-    public int peakIndexInMountainArray(int [] arr) {
+    static int peakIndexInMountainArray(int [] arr) {
         int start = 0;
         int end = arr.length -1;
 
@@ -30,21 +39,35 @@ public class SearchInMountain {
 
     }
 
-    static int binarySearch(int [] arr, int target, int start, int end){
+    static int orderAgnosticBs(int[] arr, int target, int start, int end){
 
-        while(start <= end){
+        boolean isAsc = arr[start] < arr[end];
 
-            int mid = start +(end -start)/2;
+        while(start <= end) {
+            int mid = start + (end - start) / 2;
 
-            if(arr[target] < arr[mid]){
-                end = mid -1;
-            } else if (arr[target] > arr[mid]) {
-                start = mid +1;
-            } else{
-                return mid;
+
+            if (isAsc) {
+                if (target < arr[mid]){
+                    end = mid -1;
+                } else if (target > arr[mid]){
+                    start = mid +1;
+                }
+                else{
+                    return mid;
+                }
+            }
+
+            else{
+                if(target < arr[mid]){
+                    start = mid +1;
+                }else if(target > arr[mid]){
+                    end = mid -1;
+                } else{
+                    return mid;
+                }
             }
         }
-
         return -1;
     }
 }
